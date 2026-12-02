@@ -4,9 +4,7 @@ The door panel for Diwan: the screen beside each meeting room, and the Diwan Del
 
 This repository holds the complete Diwan server: the staff app, the dashboard, the door panel pages and the Diwan Delta app for the door device. The same code is in `diwan-app`, `diwan-dashboard` and `diwan-panel`. They differ only in the one-word `LANDING` file, which sets the screen the home page opens.
 
-Workplace booking for meeting rooms, desks and door panels, on your own servers in Oman, in English and Arabic.
-
-## Run it
+Workplace booking for meeting rooms, desks and door panels, on your own servers in Oman, in English and Arabic.## Run it
 
 Needs Python 3.11 or newer. The Python that ships with macOS (3.9) is too old; install a current one from python.org or with `brew install python@3.13`.
 
@@ -33,6 +31,17 @@ The demo database seeds itself on first start (3 floors, 19 rooms, 72 desks, 10 
 ## Showcase site
 
 `python3 showcase/build.py` builds `dist/`, a static site with the device showcase, screenshots and videos. It deploys to Netlify as is: import this repo in Netlify and it reads `netlify.toml` (build `python3 showcase/build.py`, publish `dist`). Any static host works too. The app serves the same page at `/` and adds links into the live app. Tested at iPad Pro 13-inch (1032 x 1376 and 1376 x 1032), phone and desktop widths.
+
+## Preview on Netlify
+
+Netlify hosts files only, so it cannot run the Diwan server. `python3 scripts/build_static.py` (run after `showcase/build.py`, and by `netlify.toml`) adds a browser-only preview to `dist/`: the staff app at `/app`, the dashboard at `/console` and every door panel at `/panel/<room>`. They answer from data recorded at build time, one recording for each quarter hour of a working day, shown at today's date.
+
+- The door panel is fully usable: walk in, check in, extend and end early are kept for as long as the tab stays open.
+- The staff app and the dashboard can be browsed, but saving is refused with a message, because there is no server to save to.
+- Rooms stay open round the clock in the preview, so it never shows "Closed".
+- The home page follows the `LANDING` file, and the website is at `/showcase`.
+
+For real use, run the server with `./run.sh` on your own machine.
 
 ## Stack
 
